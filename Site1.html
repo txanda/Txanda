@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Txanda Restaurante · Bilbao</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Txanda es un restaurante bistronómico en Bilbao. Cocina contemporánea con producto local de huerta propia en Gatika.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f1514;
+      --bg-alt: #151c1b;
+      --accent: #d0a25b;
+      --accent-soft: rgba(208,162,91,0.12);
+      --text: #f5f3ee;
+      --muted: #a6aba8;
+      --border: #28312f;
+      --error: #ff6b6b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #1b2523 0, #050807 55%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* Layout */
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(to bottom, rgba(5,8,7,0.96), rgba(5,8,7,0.85), transparent);
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .logo span {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.14em;
+    }
+
+    .tagline {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.14em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      background: radial-gradient(circle at top left, rgba(208,162,91,0.25), transparent 60%);
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-soft);
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-toggle span {
+      width: 20px;
+      height: 2px;
+      background: var(--text);
+    }
+
+    /* Hero */
+
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", serif;
+      font-size: clamp(2.5rem, 4vw, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 32rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      font-size: 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      background: rgba(7,10,9,0.9);
+      color: var(--muted);
+    }
+
+    .pill-accent {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      background: none;
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), #f3d39a);
+      color: #15100a;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.95;
+    }
+
+    .btn-ghost {
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+    }
+
+    .hero-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .hero-visual {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.04);
+      background:
+        radial-gradient(circle at top, rgba(208,162,91,0.24), transparent 55%),
+        linear-gradient(145deg, #141b19, #050707);
+      padding: 14px;
+    }
+
+    .hero-image {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 4 / 5;
+      background-image: url("img/txanda-hero-placeholder.jpg");
+      background-size: cover;
+      background-position: center;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.85);
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      background: rgba(4,6,6,0.82);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 0.72rem;
+      border: 1px solid rgba(255,255,255,0.06);
+      backdrop-filter: blur(12px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+    }
+
+    .hero-badge span {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      color: var(--accent);
+    }
+
+    .hero-label {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(3,6,5,0.9);
+      border: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Sections */
+
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 50px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: baseline;
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: "Playfair Display", serif;
+      font-size: 1.7rem;
+      letter-spacing: 0.03em;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      max-width: 30rem;
+    }
+
+    /* Cocina & Huerta */
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0,1.05fr) minmax(0,0.95fr);
+      gap: 24px;
+    }
+
+    .card {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 20px 18px;
+      background: radial-gradient(circle at top left, rgba(208,162,91,0.12), transparent 60%), #050807;
+    }
+
+    .card h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      font-size: 0.75rem;
+    }
+
+    .chip {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .chip-strong {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .mini-title {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .highlight-box {
+      margin-top: 14px;
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px dashed rgba(208,162,91,0.6);
+      background: rgba(208,162,91,0.06);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Menú */
+
+    .menu-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+    }
+
+    .menu-group-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .menu-card {
+      padding: 16px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      background: #050807;
+    }
+
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      margin-bottom: 4px;
+    }
+
+    .menu-card-title {
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .menu-card-price {
+      font-size: 0.9rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .menu-card-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .menu-note {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .menu-tags {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.72rem;
+    }
+
+    .menu-tags span {
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .menu-buttons {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .menu-side {
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      padding: 18px 16px;
+      background: radial-gradient(circle at top left, rgba(208,162,91,0.18), transparent 60%), #050807;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .menu-side h3 {
+      font-family: "Playfair Display", serif;
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    /* Experiencia */
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px;
+    }
+
+    .experience-points {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .xp-card {
+      padding: 12px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #050807;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .xp-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .schedule {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 16px 14px;
+      font-size: 0.86rem;
+      background: #050807;
+      color: var(--muted);
+    }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .schedule-row:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-day {
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-size: 0.76rem;
+    }
+
+    .schedule-time {
+      font-size: 0.86rem;
+    }
+
+    /* Reservas & Contacto */
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 24px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 12px;
+    }
+
+    .form-field-full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #050807;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+
+    textarea {
+      border-radius: 12px;
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #58605d;
+    }
+
+    .form-footnote {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .contact-card {
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 18px 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      background: #050807;
+    }
+
+    .contact-item {
+      margin-bottom: 10px;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-main {
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .map-placeholder {
+      margin-top: 14px;
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+      padding: 14px;
+      font-size: 0.78rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--border);
+      margin-top: 40px;
+      padding: 18px 20px 26px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #050707;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero,
+      .grid-2,
+      .menu-layout,
+      .experience-grid,
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 24px;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        position: absolute;
+        inset: 52px 16px auto 16px;
+        flex-direction: column;
+        padding: 14px 16px;
+        border-radius: 16px;
+        border: 1px solid rgba(255,255,255,0.06);
+        background: rgba(5,8,7,0.98);
+        transform-origin: top;
+        transform: scaleY(0.6);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.18s ease, transform 0.18s ease;
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        transform: scaleY(1);
+        pointer-events: auto;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Nav -->
+  <header>
+    <nav class="nav">
+      <div>
+        <div class="logo">
+          <span>Txanda</span>
+          <div class="tagline">Restaurante · Bilbao</div>
+        </div>
+      </div>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#cocina">Cocina</a>
+        <a href="#huerta">Huerta</a>
+        <a href="#menu">Menú</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#reservas">Reservas</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+
+      <a href="#reservas" class="nav-cta">Reservar mesa</a>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <div class="hero-kicker">Bilbao · Dos de Mayo</div>
+      <h1>Cocina contemporánea con <span>producto local</span></h1>
+      <p class="hero-subtitle">
+        Txanda es un restaurante bistronómico con huerta propia en Gatika.
+        Una cocina viva, de temporada, que cambia según lo que da la tierra
+        y el mar Cantábrico.
+      </p>
+
+      <div class="hero-tags">
+        <div class="pill pill-accent">Huerta propia · Gatika</div>
+        <div class="pill">Producto de proximidad</div>
+        <div class="pill">Menú mediodía & noche</div>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#reservas" class="btn btn-primary">Reservar</a>
+        <a href="#menu" class="btn btn-ghost">Ver menú</a>
+      </div>
+
+      <div class="hero-meta">
+        <strong>Txanda Restaurante</strong> · Cocina contemporánea y locavore,
+        con raíces vascas y mirada personal.
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-image">
+        <div class="hero-label">Cocina abierta · 2025</div>
+        <div class="hero-badge">
+          <span>KM0</span>
+          De la huerta al plato
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cocina & Huerta -->
+  <section id="cocina">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Nuestra cocina</div>
+        <h2 class="section-title">Sabor de aquí, técnica de ahora</h2>
+      </div>
+      <p class="section-desc">
+        Partimos de un producto impecable de Bizkaia y alrededores,
+        trabajándolo con técnicas actuales: fondos concentrados, fermentaciones,
+        maduraciones y cocciones precisas.
+      </p>
+    </div>
+
+    <div class="grid-2">
+      <article class="card">
+        <h3>Cocina de temporada</h3>
+        <p>
+          El menú cambia a menudo según la huerta, el mercado de pescado
+          y lo que encontramos en productores locales. Sin carta eterna:
+          solo platos que tienen sentido en cada momento del año.
+        </p>
+        <div class="chips">
+          <div class="chip-strong chip">Verduras de huerta</div>
+          <div class="chip">Pescado de lonja</div>
+          <div class="chip">Carnes y embutidos locales</div>
+        </div>
+      </article>
+
+      <article class="card" id="huerta">
+        <div class="mini-title">La huerta · Gatika</div>
+        <h3>De nuestra huerta a tu mesa</h3>
+        <p>
+          Cultivamos una parte importante de las verduras, hierbas y flores
+          que utilizamos en el restaurante: variedades locales y otras
+          más curiosas que no se encuentran en todos los mercados.
+        </p>
+
+        <div class="highlight-box">
+          <strong>¿Qué puedes encontrar?</strong><br>
+          Tomates de temporada, pimientos vascos, cucamelon, shiso, flores comestibles,
+          aromáticas… según lo que esté en su mejor momento.
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Menú -->
+  <section id="menu">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Menú</div>
+        <h2 class="section-title">Mediodía & noche</h2>
+      </div>
+      <p class="section-desc">
+        Propuesta corta, viva y enfocada en el producto. Aquí tienes un ejemplo:
+        los platos y precios pueden variar según mercado y temporada.
+      </p>
+    </div>
+
+    <div class="menu-layout">
+      <div>
+        <div class="menu-group-title">Mediodía · Menú Txanda</div>
+
+        <div class="menu-card">
+          <div class="menu-card-header">
+            <div class="menu-card-title">Menú del día · 3 pases</div>
+            <div class="menu-card-price">aprox. 22&nbsp;€</div>
+          </div>
+          <p class="menu-card-desc">
+            Entrante, principal y postre con producto de temporada.
+            Agua y pan incluidos. Opción vegetariana disponible.
+          </p>
+          <div class="menu-tags">
+            <span>Cambia cada semana</span>
+            <span>Opciones veggies</span>
+          </div>
+        </div>
+
+        <div class="menu-group-title" style="margin-top: 16px;">Noche · Menú Txanda</div>
+
+        <div class="menu-card">
+          <div class="menu-card-header">
+            <div class="menu-card-title">Menú degustación corto</div>
+            <div class="menu-card-price">aprox. 42–45&nbsp;€</div>
+          </div>
+          <p class="menu-card-desc">
+            Un recorrido por la cocina de Txanda en varios pases:
+            verduras de huerta, pescado, carne y un final dulce.
+          </p>
+          <div class="menu-tags">
+            <span>Platos de temporada</span>
+            <span>Posible maridaje</span>
+          </div>
+        </div>
+
+        <p class="menu-note">
+          Indica cualquier alergia o intolerancia al hacer tu reserva.
+          Adaptaremos el menú siempre que sea posible.
+        </p>
+
+        <div class="menu-buttons">
+          <a href="#reservas" class="btn btn-primary">Reservar mesa</a>
+          <a href="mailto:info@txandarestaurante.com" class="btn btn-ghost">Pedir menú actualizado</a>
+        </div>
+      </div>
+
+      <aside class="menu-side">
+        <div class="mini-title">Bodega</div>
+        <h3>Vinos, txakolis & algo más</h3>
+        <p>
+          Selección corta pero muy pensada: vinos de pequeñas bodegas,
+          txakolis de diferentes estilos y alguna que otra botella
+          curiosa que nos gusta compartir.
+        </p>
+        <ul style="margin-top: 10px; padding-left: 18px;">
+          <li>Txakoli de Bizkaia y Álava</li>
+          <li>Vinos de pequeñas bodegas españolas y francesas</li>
+          <li>Vermut, sidra y algún cóctel de la casa</li>
+        </ul>
+        <p style="margin-top: 10px; font-size: 0.8rem;">
+          Pregunta por las sugerencias del día: siempre hay alguna botella
+          abierta que merece la pena probar por copas.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Experiencia -->
+  <section id="experiencia">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">La experiencia</div>
+        <h2 class="section-title">Un comedor pequeño, una cocina cercana</h2>
+      </div>
+      <p class="section-desc">
+        Queremos que Txanda sea un lugar para venir a disfrutar sin prisas:
+        un comedor cercano, servicio informal pero cuidado y una cocina que
+        se ve y se siente desde la sala.
+      </p>
+    </div>
+
+    <div class="experience-grid">
+      <div>
+        <div class="experience-points">
+          <div class="xp-card">
+            <div class="xp-label">Sala</div>
+            Comedor íntimo con pocas mesas, pensado para escuchar y poder hablar.
+          </div>
+          <div class="xp-card">
+            <div class="xp-label">Cocina</div>
+            Vista a la cocina y a los platos que salen, sin demasiadas barreras.
+          </div>
+          <div class="xp-card">
+            <div class="xp-label">Producto</div>
+            Verduras de huerta propia, productores locales y pesca de proximidad.
+          </div>
+          <div class="xp-card">
+            <div class="xp-label">Ambiente</div>
+            Sonido, luz y ritmo pensados para que te sientas a gusto y sin rigidez.
+          </div>
+        </div>
+      </div>
+
+      <aside class="schedule">
+        <div class="mini-title">Horarios (orientativos)</div>
+        <div class="schedule-row">
+          <div class="schedule-day">Miércoles · Jueves</div>
+          <div class="schedule-time">Comida &amp; cena</div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-day">Viernes</div>
+          <div class="schedule-time">Comida &amp; cena</div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-day">Sábado</div>
+          <div class="schedule-time">Comida &amp; cena</div>
+        </div>
+        <div class="schedule-row">
+          <div class="schedule-day">Domingo · Lunes</div>
+          <div class="schedule-time">Cerrado</div>
+        </div>
+        <p style="margin-top: 10px; font-size: 0.78rem;">
+          Estos horarios pueden variar en función de la temporada y de festivos.
+          Consulta al reservar o en nuestras redes sociales.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Reservas -->
+  <section id="reservas">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Reservas</div>
+        <h2 class="section-title">Reserva tu mesa</h2>
+      </div>
+      <p class="section-desc">
+        Puedes reservar rellenando este formulario o escribiendo un mensaje
+        de WhatsApp / correo. Te confirmaremos la reserva lo antes posible.
+      </p>
+    </div>
+
+    <div class="booking-grid">
+      <div>
+        <form action="mailto:reservas@txandarestaurante.com" method="post" enctype="text/plain">
+          <div>
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="Nombre" type="text" required placeholder="Tu nombre">
+          </div>
+
+          <div>
+            <label for="personas">Personas</label>
+            <select id="personas" name="Personas" required>
+              <option value="" disabled selected>Selecciona</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>6</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="fecha">Fecha</label>
+            <input id="fecha" name="Fecha" type="date" required>
+          </div>
+
+          <div>
+            <label for="hora">Hora aproximada</label>
+            <input id="hora" name="Hora" type="time" required>
+          </div>
+
+          <div class="form-field-full">
+            <label for="contacto">Teléfono o email</label>
+            <input id="contacto" name="Contacto" type="text" required placeholder="+34 ... / tu@email.com">
+          </div>
+
+          <div class="form-field-full">
+            <label for="comentarios">Comentarios (alergias, ocasión especial…)</label>
+            <textarea id="comentarios" name="Comentarios" placeholder="Intolerancias, alergias, si es un cumpleaños, etc."></textarea>
+          </div>
+
+          <div class="form-field-full" style="margin-top: 4px;">
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar solicitud de reserva</button>
+          </div>
+        </form>
+
+        <p class="form-footnote">
+          La reserva no se considera confirmada hasta recibir nuestra respuesta
+          por email o WhatsApp.
+        </p>
+      </div>
+
+      <aside class="contact-card" id="contacto">
+        <div class="contact-item">
+          <span>Dirección</span>
+          <div class="contact-main">
+            Calle Dos de Mayo, Bilbao<br>
+            (Dirección exacta por confirmar)
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span>Contacto</span>
+          <div class="contact-main">
+            <a href="mailto:info@txandarestaurante.com">info@txandarestaurante.com</a><br>
+            <a href="tel:+34XXXXXXXXX">+34&nbsp;XX&nbsp;XXX&nbsp;XX&nbsp;XX</a>
+          </div>
+        </div>
+
+        <div class="contact-item">
+          <span>Redes</span>
+          <div class="contact-main">
+            <a href="https://www.instagram.com/txandarestaurante" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+
+        <div class="map-placeholder">
+          Aquí irá el mapa de Google con la localización exacta
+          cuando esté disponible.
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Txanda Restaurante S.L. · Bilbao</div>
+      <div class="footer-links">
+        <span>Aviso legal</span>
+        <span>Política de privacidad</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Año en el footer
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const navToggle = document.getElementById("navToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    navToggle.addEventListener("click", () => {
+      navLinks.classList.toggle("open");
+    });
+
+    // Cerrar nav al clicar enlace (móvil)
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+      });
+    });
+  </script>
+</body>
+</html>
